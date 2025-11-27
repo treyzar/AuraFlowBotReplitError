@@ -90,7 +90,7 @@ export const lifeAdvisorAgent = new Agent({
 
 Remember: Your goal is to help users be more productive, organized, and intentional with their time while maintaining a supportive and encouraging tone.`,
 
-  model: openrouter("meta-llama/llama-3.3-8b-instruct:free"),
+  model: openrouter("mistralai/mistral-small-3.1-24b-instruct:free"),
 
   tools: {
     listCalendarEventsTool,

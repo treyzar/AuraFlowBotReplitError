@@ -1,7 +1,7 @@
 import { Agent } from "@mastra/core/agent";
 import { Memory } from "@mastra/memory";
 import { sharedPostgresStorage } from "../storage";
-import { createOpenAI } from "@ai-sdk/openai";
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 
 import {
   listCalendarEventsTool,
@@ -30,9 +30,8 @@ import {
   addUserInterestTool,
 } from "../tools/preferencesTool";
 
-const openai = createOpenAI({
-  baseURL: process.env.OPENAI_BASE_URL || undefined,
-  apiKey: process.env.OPENAI_API_KEY,
+const openrouter = createOpenRouter({
+  apiKey: process.env.OPENROUTER_API_KEY,
 });
 
 export const lifeAdvisorAgent = new Agent({
@@ -91,7 +90,7 @@ export const lifeAdvisorAgent = new Agent({
 
 Remember: Your goal is to help users be more productive, organized, and intentional with their time while maintaining a supportive and encouraging tone.`,
 
-  model: openai.responses("gpt-4o"),
+  model: openrouter("meta-llama/llama-3.3-8b-instruct:free"),
 
   tools: {
     listCalendarEventsTool,
